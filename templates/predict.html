@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+    <h2>🔮 Predict House Price</h2>
+
+    <form action="/predict_result" method="post">
+        <input type="number" name="total_sqft" placeholder="Total Sqft" required>
+        <input type="number" name="bhk" placeholder="BHK" required>
+        <input type="number" name="bath" placeholder="Bath" required>
+
+        <select name="location" required>
+            <option value="" disabled selected>Location</option>
+            {% for location in locations %}
+                <option value="{{ location }}">{{ location }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Predict Price</button>
+    </form>
+</div>
+
+{% if prediction_text %}
+<div class="modal-overlay">
+    <div class="modal">
+        <h2>🏠 Prediction Summary</h2>
+
+        <p><strong>Area:</strong> {{ total_sqft }} sqft</p>
+        <p><strong>BHK:</strong> {{ bhk }}</p>
+        <p><strong>Bath:</strong> {{ bath }}</p>
+        <p><strong>Location:</strong> {{ location }}</p>
+
+        <h3 class="price">{{ prediction_text }}</h3>
+
+        <button onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+<script>
+function closeModal() {
+    document.querySelector(".modal-overlay").style.display = "none";
+}
+</script>
+{% endif %}
+
+{% endblock %}

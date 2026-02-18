@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card dashboard-hero">
+    <h1>📊 Market Analytics Dashboard</h1>
+    <p>
+        Analyze housing trends, price distribution, and location-based insights
+        using interactive data visualization.
+    </p>
+</div>
+
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <h3>Average Price</h3>
+        <p>₹ 85 Lakhs</p>
+    </div>
+
+    <div class="kpi-card">
+        <h3>Top Location</h3>
+        <p>Whitefield</p>
+    </div>
+
+    <div class="kpi-card">
+        <h3>Avg Price / Sqft</h3>
+        <p>₹ 4,200</p>
+    </div>
+
+    <div class="kpi-card">
+        <h3>Total Listings</h3>
+        <p>13,000+</p>
+    </div>
+</div>
+
+<div class="card dashboard-embed">
+
+    <div class="dashboard-header">
+        <h2>Interactive Dashboard</h2>
+
+        <a href="YOUR_POWERBI_LINK" target="_blank" class="cta-btn small-btn">
+            Open Full Dashboard
+        </a>
+    </div>
+
+    <p>
+        Click the button to view the full interactive Power BI dashboard.
+    </p>
+
+    <div class="dashboard-preview">
+        <img src="{{ url_for('static', filename='dashboard_screenshot.png') }}" 
+             alt="Dashboard Preview" 
+             class="preview-img">
+    </div>
+
+</div>
+
+
+{% endblock %}
